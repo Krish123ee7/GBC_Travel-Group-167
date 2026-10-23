@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GBC_Travel-Group-167")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3a427b4b75f23e5f6ac5ae868477747d1ba61e6c")]
 [assembly: System.Reflection.AssemblyProductAttribute("GBC_Travel-Group-167")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GBC_Travel-Group-167")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

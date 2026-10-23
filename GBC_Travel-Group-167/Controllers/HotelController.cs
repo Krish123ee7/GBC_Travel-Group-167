@@ -5,17 +5,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GBC_Travel_Group_167.Controllers
 {
-    public class HotelsController : Controller
+    public class HotelController : Controller
     {
         private readonly ApplicationDbContext _context;
 
-        public HotelsController(ApplicationDbContext context)
+        public HotelController(ApplicationDbContext context)
         {
             _context = context;
         }
         public IActionResult Index()
         {
-            return RedirectToAction(nameof(Search));
+            return View();
+            //return RedirectToAction(nameof(Search));
         }
         public async Task<IActionResult> Search(HotelSearchViewModel vm)
         {

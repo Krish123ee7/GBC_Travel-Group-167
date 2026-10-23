@@ -5,16 +5,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GBC_Travel_Group_167.Controllers
 {
-    public class FlightsController : Controller
+    public class FlightController : Controller
     {
         private readonly ApplicationDbContext _context;
-        public FlightsController(ApplicationDbContext context)
+        public FlightController(ApplicationDbContext context)
         {
             _context = context;
         }
         public IActionResult Index()
         {
-            return RedirectToAction(nameof(Search));
+            var flight = _context.Flights.ToList(); 
+            return View(flight);// need this 
+            // return RedirectToAction(nameof(Search));
         }
         public async Task<IActionResult> Search(FlightSearchViewModel vm)
         {
