@@ -1,8 +1,42 @@
-﻿@{
+﻿@section Scripts
+{
+    <script src='~/js/searchScript.js' ></script>
+}
+
+@{
     ViewData["Title"] = "Home Page";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Where to next?</h1>
+    <p>Search flights and hotels and compare options.</p>
 </div>
+
+<!-- search bar -->
+<div>
+    <button onclick="show_flight_search()">Flights</button>
+    <button onclick="show_hotel_search()">Hotels</button>
+    <div id="flight-search">
+        <form asp-controller="Flight" asp-action="Search" method="get">
+
+            from
+            <input/>
+            to
+            <input/>
+            Departure Date
+            <input type="date"/>
+            <button type="Submit">Search</button>
+
+        </form>
+    </div>
+    <div id="hotel-search" style="display: none">
+        <form asp-controller="Hotel" asp-action="Search" method="get">
+            <input />
+            <button type="submit">Search</button>
+        </form>
+        
+    </div>
+    
+</div>
+
+<!-- Featured Deals -->
