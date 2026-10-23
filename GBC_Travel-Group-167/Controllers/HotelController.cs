@@ -1,5 +1,4 @@
 ﻿using GBC_Travel_Group_167.Models;
-using GBC_Travel_Group_167.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,7 +14,8 @@ namespace GBC_Travel_Group_167.Controllers
         }
         public IActionResult Index()
         {
-            return View();
+            var hotels = _context.Hotels.ToList();
+            return View(hotels);
             //return RedirectToAction(nameof(Search));
         }
         public async Task<IActionResult> Search(String searchString)

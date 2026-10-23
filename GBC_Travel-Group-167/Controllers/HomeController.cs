@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices.JavaScript;
 using Microsoft.AspNetCore.Mvc;
 using GBC_Travel_Group_167.Models;
 
@@ -18,8 +19,8 @@ public class HomeController : Controller
         return View();
     }
 
-    
-    
+
+   
     
     
     

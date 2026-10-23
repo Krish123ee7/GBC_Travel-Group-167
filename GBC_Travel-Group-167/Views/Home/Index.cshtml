@@ -20,18 +20,18 @@
         <form asp-controller="Flight" asp-action="Search" method="get">
 
             from
-            <input/>
+            <input type="text" name="fromString"/>
             to
-            <input/>
+            <input type="text" name="toString"/>
             Departure Date
-            <input type="date"/>
+            <input type="date" name="dateDate"/>
             <button type="Submit">Search</button>
 
         </form>
     </div>
     <div id="hotel-search" style="display: none">
         <form asp-controller="Hotel" asp-action="Search" method="get">
-            <input />
+            <input type="text" placeholder="Search..." name="searchString"/>
             <button type="submit">Search</button>
         </form>
         
@@ -39,4 +39,3 @@
     
 </div>
 
-<!-- Featured Deals -->

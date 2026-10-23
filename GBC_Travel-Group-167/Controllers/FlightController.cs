@@ -1,5 +1,5 @@
-﻿using GBC_Travel_Group_167.Models;
-using GBC_Travel_Group_167.ViewModels;
+﻿using System.Runtime.InteropServices.JavaScript;
+using GBC_Travel_Group_167.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -18,9 +18,29 @@ namespace GBC_Travel_Group_167.Controllers
             return View(flight);// need this 
             // return RedirectToAction(nameof(Search));
         }
-        public async Task<IActionResult> Search(String from, String to, String searchString)
+        [HttpGet]
+        public async Task<IActionResult> GeneralSearch(string fromString, string toString, DateTime? dateDate)
         {
-            return View();
+            var flightQuery = _context.Flights.AsQueryable();
+
+            if (!string.IsNullOrEmpty(fromString))
+            {
+                flightQuery = flightQuery.Where(p => p.Origin.ToLower().Contains(fromString.ToLower()));
+            }
+
+            if (!string.IsNullOrEmpty(toString))
+            {
+                flightQuery = flightQuery.Where(p => p.Destination.ToLower().Contains(toString.ToLower()));
+            }
+
+            // Now dateDate is a true C# DateTime, so .Date will work without errors!
+            if (dateDate.HasValue)
+            {
+                flightQuery = flightQuery.Where(p => p.DepartureTime.Date == dateDate.Value.Date);
+            }
+
+            var results = await flightQuery.ToListAsync();
+            return View(results);
         }
         public async Task<IActionResult> Details(int? id)
         {

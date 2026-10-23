@@ -1,18 +1,40 @@
-﻿@model IEnumerable<Hotel>  
+﻿@model List<Hotel>
 
 @{
-    Layout = null;
+    ViewData["Title"] = "Hotels";
 }
+<h2>
+    Hotels
+</h2>
 
-<!DOCTYPE html>
-
-<html>
-<head>
-    <title>title</title>
-</head>
-<body>
-<div>
-      
-</div>
-</body>
-</html>
+@if (Model.Any())
+{
+    <table class="table">
+        <tbody>
+        @foreach (var hotel in Model)
+        {
+            <tr>
+                <td>
+                    <img src="@hotel.ImageUrl"></img>
+                </td>
+                <td>
+                    @hotel.Name
+                </td>
+                <td>
+                    @hotel.Description
+                </td>
+                <td>
+                    &dollar; @hotel.PricePerNight /Night
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@hotel.HotelId" class="btn btn-info">Details</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No Hotels available at this moment</p>
+}
