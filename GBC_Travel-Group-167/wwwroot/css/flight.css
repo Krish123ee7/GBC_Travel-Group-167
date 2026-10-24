@@ -1,5 +1,5 @@
 ﻿.filterdiv{
-    position: relative;
+    
     border:solid black 1px;
     border-radius:6px;
     height:fit-content;
@@ -37,4 +37,13 @@
 
 .filtbutton{
     width:100%;
+}
+
+.flightAlert{
+    border: 3px solid lightgoldenrodyellow;
+    background-color: lightyellow;
+    width:70%;
+    height:fit-content;
+    text-align: center;
+   float : right;
 }

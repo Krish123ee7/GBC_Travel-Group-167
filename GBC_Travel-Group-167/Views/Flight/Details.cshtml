@@ -46,6 +46,6 @@
             <dd class="col-sm-8">@(Model.Stops == 0 ? "Nonstop" : $"{Model.Stops} stop{(Model.Stops > 1 ? "s" : "")}")</dd>
         </dl>
         <a href="javascript:history.back()" class="btn btn-outline-dark">&larr; Back to Search Results</a>
-        <a asp-controller="Flights" asp-action="Search" class="btn btn-dark">All Flights</a>
+        <a asp-controller="Flight" asp-action="Search" class="btn btn-dark">All Flights</a>
     </div>
 </div>
