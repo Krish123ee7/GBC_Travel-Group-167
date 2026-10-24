@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\paopa\\RiderProjects\\GBC_Travel-Group-167\\GBC_Travel-Group-167\\GBC_Travel-Group-167.csproj": {}
+    "C:\\Users\\2007D\\RiderProjects\\GBC_Travel-Group-167\\GBC_Travel-Group-167\\GBC_Travel-Group-167.csproj": {}
   },
   "projects": {
-    "C:\\Users\\paopa\\RiderProjects\\GBC_Travel-Group-167\\GBC_Travel-Group-167\\GBC_Travel-Group-167.csproj": {
+    "C:\\Users\\2007D\\RiderProjects\\GBC_Travel-Group-167\\GBC_Travel-Group-167\\GBC_Travel-Group-167.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\paopa\\RiderProjects\\GBC_Travel-Group-167\\GBC_Travel-Group-167\\GBC_Travel-Group-167.csproj",
+        "projectUniqueName": "C:\\Users\\2007D\\RiderProjects\\GBC_Travel-Group-167\\GBC_Travel-Group-167\\GBC_Travel-Group-167.csproj",
         "projectName": "GBC_Travel-Group-167",
-        "projectPath": "C:\\Users\\paopa\\RiderProjects\\GBC_Travel-Group-167\\GBC_Travel-Group-167\\GBC_Travel-Group-167.csproj",
-        "packagesPath": "C:\\Users\\paopa\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\paopa\\RiderProjects\\GBC_Travel-Group-167\\GBC_Travel-Group-167\\obj\\",
+        "projectPath": "C:\\Users\\2007D\\RiderProjects\\GBC_Travel-Group-167\\GBC_Travel-Group-167\\GBC_Travel-Group-167.csproj",
+        "packagesPath": "C:\\Users\\2007D\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\2007D\\RiderProjects\\GBC_Travel-Group-167\\GBC_Travel-Group-167\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\paopa\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\2007D\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -90,7 +90,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.318/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Users\\2007D\\.dotnet\\sdk\\9.0.318/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

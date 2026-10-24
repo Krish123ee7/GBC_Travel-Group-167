@@ -6,36 +6,57 @@
 @{
     ViewData["Title"] = "Home Page";
 }
-
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
 <div class="text-center">
     <h1 class="display-4">Where to next?</h1>
     <p>Search flights and hotels and compare options.</p>
 </div>
 
 <!-- search bar -->
-<div>
-    <button onclick="show_flight_search()">Flights</button>
-    <button onclick="show_hotel_search()">Hotels</button>
+
+<div id="searchbar">
+    <div class="tabs">
+        <button class="button" onclick="show_flight_search()">Flights</button>
+        <button class="button" onclick="show_hotel_search()">Hotels</button>
+    </div>
     <div id="flight-search">
-        <form asp-controller="Flight" asp-action="Search" method="get">
+       
+        
+        
+        <form class="d-flex align-items-center" asp-controller="Home" asp-action="GeneralSearch" method="Get">
 
-            from
-            <input type="text" name="fromString"/>
-            to
-            <input type="text" name="toString"/>
-            Departure Date
-            <input type="date" name="dateDate"/>
-            <button type="Submit">Search</button>
-
+            <div class="input-group">
+                <!-- Search Input -->
+                <label class="from">From:</label>
+                <input class="form-control me-2" type="text" placeholder="eg Toronto" name="SearchString" required>
+                
+               
+                
+                <label class="to">To:</label>
+                <input class="form-control me-2" type="text" placeholder="eg vancouver" name="SearchString" required>
+                
+                
+                
+                <label class="departure">Departure:</label>
+                <input class="form-control me-2" type="date" placeholder="mm-dd-yyyy" name="SearchString" required>
+                <!-- Search Button -->
+                <div>
+                    <button class="btn btn-outline-success" type="submit">
+                        <i class="fa fa-search"></i> Search
+                    </button>
+                </div>
+                
+            </div>
         </form>
     </div>
     <div id="hotel-search" style="display: none">
         <form asp-controller="Hotel" asp-action="Search" method="get">
-            <input type="text" placeholder="Search..." name="searchString"/>
-            <button type="submit">Search</button>
+            Hotels:
+            <input class="hotelsearch" type="text" placeholder="Search hotels..." name="SearchString" required>
+            <button class="hotelsubmit" type="submit">Search</button>
         </form>
-        
-    </div>
-    
-</div>
 
+    </div>
+
+    <!--- -->
+</div>

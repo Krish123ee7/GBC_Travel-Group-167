@@ -29,3 +29,45 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+#searchbar{
+  width: 99%;
+  height: 150px;
+
+  border: 2px solid black;
+  position: relative;
+  border-radius: 0 15px 15px 15px;
+  padding: 45px 15px 15px;
+  justify-content: center;
+
+}
+.flight-search{}
+#hotel-search{
+  text-align: center;
+}
+
+.tabs{
+  position: absolute;
+  display:flex;
+  top: -33px;
+  left: -2px;
+  border: 2px solid black;
+}
+.button{
+  background-color: white;
+  width:200px;
+  height:30px;
+}
+.button:hover{
+  background-color: grey;
+}
+.input-group{
+  display:flex;
+
+}
+.to{
+
+}
+.departure{
+
+
+}
