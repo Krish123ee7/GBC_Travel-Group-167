@@ -56,5 +56,6 @@ namespace GBC_Travel_Group_167.Controllers
 
             return View(hotel);
         }
+        
     }
 }

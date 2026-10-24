@@ -68,7 +68,7 @@ namespace GBC_Travel_Group_167.Controllers
             {
                 filters=filters.Where(f=>f.Price <= max.Value); 
             }
-            return View(filters);
+            return View("Index", filters.ToList());
         }
         
     }
