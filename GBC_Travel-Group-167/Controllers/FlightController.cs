@@ -54,5 +54,22 @@ namespace GBC_Travel_Group_167.Controllers
 
             return View(flight);
         }
+        
+        // filter needs to be fixed
+        public IActionResult Filter(decimal?min, decimal?max)
+        {
+            var filters = _context.Flights.AsQueryable();
+            if (min.HasValue)
+            {
+                filters=filters.Where(f=>f.Price >= min.Value);
+            }
+
+            if (max.HasValue)
+            {
+                filters=filters.Where(f=>f.Price <= max.Value); 
+            }
+            return View(filters);
+        }
+        
     }
 }

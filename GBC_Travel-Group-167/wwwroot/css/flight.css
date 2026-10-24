@@ -1,0 +1,23 @@
+﻿.filterdiv{
+    position: relative;
+    border:solid black 1px;
+    border-radius:6px;
+    height:fit-content;
+    width:fit-content;
+    padding:10px;
+    float: left;
+    margin:5px;
+    
+}
+
+.min{
+    width:100px;
+}
+.max{
+    width:100px;
+}
+
+.subfilt{
+    width:100%;
+    margin-top:10px;
+}

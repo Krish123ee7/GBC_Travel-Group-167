@@ -3,10 +3,34 @@
 @{
     ViewData["Title"] = "All Flights";
 }
+<link rel="stylesheet" href="~/css/flight.css" asp-append-version="true"/>
+
+
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="fw-bold mb-0">All Flights</h2>
     <a asp-controller="Flights" asp-action="Search" class="btn btn-dark">Search Flights</a>
 </div>
+
+
+<!-- filter -->
+<!-- needs fixing get it to filter price -->
+<form asp-controller="Flight" asp-action="filter" method="get">
+    <div class="filterdiv"> 
+        <label>Filter</label>
+        <p>Price range</p>
+        <div class="minmax">
+            <input class="min" type="number" placeholder="min $" name="Minimum" required>
+            <input class="max" type="number" placeholder="max $" name="Maximum" required>
+        </div>
+   
+    
+        <input class="subfilt" type="submit" onclick="Filter()" placeholder="Apply Filters" name="subfilt" required>
+    </div> 
+    
+</form>
+<!-- end of filter -->
+
+
 @if (!Model.Any())
 {
     <div class="alert alert-warning" role="alert">There are no flights to show right now.</div>
