@@ -19,7 +19,7 @@ namespace GBC_Travel_Group_167.Controllers
             // return RedirectToAction(nameof(Search));
         }
         [HttpGet]
-        public async Task<IActionResult> GeneralSearch(string fromString, string toString, DateTime? dateDate)
+        public async Task<IActionResult> Search(string fromString, string toString, DateTime? dateDate)
         {
             var flightQuery = _context.Flights.AsQueryable();
 
@@ -39,9 +39,62 @@ namespace GBC_Travel_Group_167.Controllers
                 flightQuery = flightQuery.Where(p => p.DepartureTime.Date == dateDate.Value.Date);
             }
 
-            var results = await flightQuery.ToListAsync();
-            return View(results);
+            var flights = await flightQuery.ToListAsync();
+            
+            return View("index", flights);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Filter(decimal? min, decimal? max, string? aircanada, string? westjet, string? porter, string? sortBy)
+        {
+            var flightQuery = _context.Flights.AsQueryable();
+            
+            if (min.HasValue)
+            {
+                flightQuery = flightQuery.Where(p => p.Price >= min.Value);
+            }
+
+            if (max.HasValue)
+            {
+                flightQuery = flightQuery.Where(p => p.Price <= max.Value);
+            }
+
+            var selectedAirlines = new List<string>();
+            if (!string.IsNullOrEmpty(aircanada)) selectedAirlines.Add("Air Canada");
+            if (!string.IsNullOrEmpty(westjet)) selectedAirlines.Add("WestJet");
+            if (!string.IsNullOrEmpty(porter)) selectedAirlines.Add("Porter");
+
+            if (selectedAirlines.Any())
+            {
+                flightQuery = flightQuery.Where(p => selectedAirlines.Contains(p.Airline));
+            }
+
+            
+
+            var flight = await flightQuery.ToListAsync();
+            
+            
+            
+            return View("Index", flight);
+        }
+
+        public async Task<IActionResult> Sort(string? sortType)
+        {
+            var flightQuery =  _context.Flights.AsQueryable(); 
+            if (sortType == "LowToHigh")
+            {
+                flightQuery = flightQuery.OrderBy(p => p.Price);
+                ViewData["sortBy"] = "LowToHigh";
+            }
+            else
+            {
+                flightQuery = flightQuery.OrderByDescending(p => p.Price);
+                ViewData["sortBy"] = "HighToLow";
+            }
+            var flights = await flightQuery.ToListAsync();
+            return View("Index", flights);
+        }
+        
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
@@ -54,22 +107,5 @@ namespace GBC_Travel_Group_167.Controllers
 
             return View(flight);
         }
-        
-        // filter needs to be fixed
-        public IActionResult Filter(decimal?min, decimal?max)
-        {
-            var filters = _context.Flights.AsQueryable();
-            if (min.HasValue)
-            {
-                filters=filters.Where(f=>f.Price >= min.Value);
-            }
-
-            if (max.HasValue)
-            {
-                filters=filters.Where(f=>f.Price <= max.Value); 
-            }
-            return View("Index", filters.ToList());
-        }
-        
     }
 }

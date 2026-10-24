@@ -7,9 +7,17 @@
 <h2>
     Hotels
 </h2>
+<div class="hotelsearch">
+    <label>Search Hotels:</label>
+    <form asp-controller="Hotel" asp-action="Search" method="get">
+        <input type="text" placeholder="Search..." name="searchString"/>
+        <button type="submit">Search</button>
+    </form>
 
+</div>
 @if (Model.Any())
 {
+    
     <div class="table">
         <tbody >
         @foreach (var hotel in Model)
