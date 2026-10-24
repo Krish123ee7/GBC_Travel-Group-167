@@ -8,7 +8,33 @@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="fw-bold mb-0">All Flights</h2>
-    <a asp-controller="Flights" asp-action="Search" class="btn btn-dark">Search Flights</a>
+    
+</div>
+
+<div id="flight-search">
+    <form class="d-flex align-items-center" asp-controller="Home" asp-action="GeneralSearch" method="Get">
+
+        <div class="input-group">
+            <!-- Search Input -->
+            <label class="from">From:</label>
+            <input class="form-control me-2" type="text" placeholder="eg Toronto" name="SearchString" required>
+                
+               
+                
+            <label class="to">To:</label>
+            <input class="form-control me-2" type="text" placeholder="eg vancouver" name="SearchString" required>
+                
+                
+                
+            <label class="departure">Departure:</label>
+            <input class="form-control me-2" type="date" placeholder="mm-dd-yyyy" name="SearchString" required>
+            <!-- Search Button -->
+            <div>
+                <a asp-controller="Flights" asp-action="Search" class="btn btn-dark">Search Flights</a>
+            </div>
+                
+        </div>
+    </form>
 </div>
 
 
@@ -24,7 +50,7 @@
         </div>
    
     
-        <button class="button" type="submit">Apply Filter</button>
+        <button class="filtbutton" type="submit">Apply Filter</button>
 
     </div> 
     
