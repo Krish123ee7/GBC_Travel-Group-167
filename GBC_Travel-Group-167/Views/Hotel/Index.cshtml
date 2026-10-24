@@ -3,36 +3,36 @@
 @{
     ViewData["Title"] = "Hotels";
 }
+<link rel="stylesheet" href="~/css/hotel.css" asp-append-version="true"/>
 <h2>
     Hotels
 </h2>
 
 @if (Model.Any())
 {
-    <table class="table">
-        <tbody>
+    <div class="table">
+        <tbody >
         @foreach (var hotel in Model)
         {
-            <tr>
-                <td>
+
+
+            <div class="hbar">
+                <div class="himg">
                     <img src="@hotel.ImageUrl"></img>
-                </td>
-                <td>
-                    @hotel.Name
-                </td>
-                <td>
-                    @hotel.Description
-                </td>
-                <td>
+                </div>
+                <div class="hinfo">
+                    <h3 class="hname"> @hotel.Name</h3>
+
+                    <p class="hdesc"> @hotel.Description</p> 
+                </div>
+                <div class="hprice">
                     &dollar; @hotel.PricePerNight /Night
-                </td>
-                <td>
-                    <a asp-action="Details" asp-route-id="@hotel.HotelId" class="btn btn-info">Details</a>
-                </td>
-            </tr>
+                </div>
+                <a asp-action="Details" class="hbutton" asp-route-id="@hotel.HotelId" class="btn btn-info">Details</a>
+            </div>
         }
         </tbody>
-    </table>
+    </div>
 }
 else
 {
