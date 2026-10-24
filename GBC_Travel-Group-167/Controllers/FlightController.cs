@@ -15,9 +15,9 @@ namespace GBC_Travel_Group_167.Controllers
         public IActionResult Index()
         {
             var flight = _context.Flights.ToList(); 
-            return View(flight);// need this 
-            // return RedirectToAction(nameof(Search));
+            return View(flight); // need this 
         }
+
         [HttpGet]
         public async Task<IActionResult> Search(string fromString, string toString, DateTime? dateDate)
         {
@@ -33,10 +33,14 @@ namespace GBC_Travel_Group_167.Controllers
                 flightQuery = flightQuery.Where(p => p.Destination.ToLower().Contains(toString.ToLower()));
             }
 
-            // Now dateDate is a true C# DateTime, so .Date will work without errors!
+            // PostgreSQL-friendly date range check with UTC Kind enforcement
             if (dateDate.HasValue)
             {
-                flightQuery = flightQuery.Where(p => p.DepartureTime.Date == dateDate.Value.Date);
+                var utcDate = DateTime.SpecifyKind(dateDate.Value.Date, DateTimeKind.Utc);
+                var startDate = utcDate;
+                var endDate = startDate.AddDays(1);
+                
+                flightQuery = flightQuery.Where(p => p.DepartureTime >= startDate && p.DepartureTime < endDate);
             }
 
             var flights = await flightQuery.ToListAsync();
@@ -69,18 +73,14 @@ namespace GBC_Travel_Group_167.Controllers
                 flightQuery = flightQuery.Where(p => selectedAirlines.Contains(p.Airline));
             }
 
-            
-
             var flight = await flightQuery.ToListAsync();
-            
-            
             
             return View("Index", flight);
         }
 
         public async Task<IActionResult> Sort(string? sortType)
         {
-            var flightQuery =  _context.Flights.AsQueryable(); 
+            var flightQuery = _context.Flights.AsQueryable(); 
             if (sortType == "LowToHigh")
             {
                 flightQuery = flightQuery.OrderBy(p => p.Price);

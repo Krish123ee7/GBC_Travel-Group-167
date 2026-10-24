@@ -23,22 +23,16 @@
        
         
         
-        <form class="d-flex align-items-center" asp-controller="Home" asp-action="GeneralSearch" method="Get">
+        <form class="d-flex align-items-center" asp-controller="Flight" asp-action="Search" method="Get">
 
             <div class="input-group">
                 <!-- Search Input -->
                 <label class="from">From:</label>
-                <input class="form-control me-2" type="text" placeholder="eg Toronto" name="SearchString" required>
-                
-               
-                
+                <input class="form-control me-2" type="text" placeholder="eg Toronto" name="fromSearch" required>
                 <label class="to">To:</label>
-                <input class="form-control me-2" type="text" placeholder="eg vancouver" name="SearchString" required>
-                
-                
-                
+                <input class="form-control me-2" type="text" placeholder="eg vancouver" name="toSearch" required>
                 <label class="departure">Departure:</label>
-                <input class="form-control me-2" type="date" placeholder="mm-dd-yyyy" name="SearchString" required>
+                <input class="form-control me-2" type="date" placeholder="mm-dd-yyyy" name="dateDate" required>
                 <!-- Search Button -->
                 <div>
                     <button class="btn btn-outline-success" type="submit">
@@ -53,7 +47,11 @@
         <form asp-controller="Hotel" asp-action="Search" method="get">
             Hotels:
             <input class="hotelsearch" type="text" placeholder="Search hotels..." name="SearchString" required>
-            <button class="hotelsubmit" type="submit">Search</button>
+            <div>
+                <button class="btn btn-outline-success" type="submit">
+                    <i class="fa fa-search"></i> Search
+                </button>
+            </div>
         </form>
 
     </div>
