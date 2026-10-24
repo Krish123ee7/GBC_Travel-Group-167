@@ -64,10 +64,12 @@ body {
   display:flex;
 
 }
-.to{
-
+.guest{
+text-align: right;
+  margin-left:80%;
 }
-.departure{
-
+.navbar-brand{
+border: solid 2px black;
+padding:5px;
 
 }
