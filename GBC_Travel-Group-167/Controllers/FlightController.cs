@@ -84,12 +84,12 @@ namespace GBC_Travel_Group_167.Controllers
             if (sortType == "LowToHigh")
             {
                 flightQuery = flightQuery.OrderBy(p => p.Price);
-                ViewData["sortBy"] = "LowToHigh";
+            
             }
             else
             {
                 flightQuery = flightQuery.OrderByDescending(p => p.Price);
-                ViewData["sortBy"] = "HighToLow";
+              
             }
             var flights = await flightQuery.ToListAsync();
             return View("Index", flights);
